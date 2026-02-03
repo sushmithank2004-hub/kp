@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hello Handsome</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #5a1a2e;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .header {
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d32f75;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8a1c4a;
+            margin-bottom: 10px;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            margin: 20px 0;
+            height: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff6b9d, #ff8fab);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: #8a1c4a;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff9eb5;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff9eb5, #ffc8dd, #ffafcc, #ff9eb5);
+            z-index: -1;
+            border-radius: 30px;
+        }
+        
+        .intro-message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #5a1a2e;
+        }
+        
+        /* Slide container for questions */
+        .slide-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .question-slide {
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 100%;
+            transition: transform 0.5s ease-in-out;
+            opacity: 0;
+        }
+        
+        .question-slide.active {
+            position: relative;
+            left: 0;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .question-slide.next {
+            transform: translateX(100%);
+        }
+        
+        .question-slide.prev {
+            transform: translateX(-100%);
+        }
+        
+        .question-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d32f75;
+            margin-bottom: 20px;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #5a1a2e;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .option-button {
+            padding: 16px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #fff5f8;
+            color: #5a1a2e;
+            border: 2px solid #ffc8dd;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-button:hover {
+            background-color: #ffebf0;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-button.selected {
+            background-color: #ff6b9d;
+            color: white;
+            border-color: #ff6b9d;
+        }
+        
+        .option-button .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #ffc8dd;
+            color: #d32f75;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .option-button.selected .option-letter {
+            background-color: white;
+            color: #ff6b9d;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(to right, #a3b1ff, #7c8ef2);
+            color: white;
+        }
+        
+        .nav-button.next {
+            background: linear-gradient(to right, #ff6b9d, #ff8fab);
+        }
+        
+        .nav-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        /* Start page buttons */
+        .start-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .start-button {
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            min-width: 180px;
+        }
+        
+        .start-now-btn {
+            background: linear-gradient(to right, #ff6b9d, #ff8fab);
+            color: white;
+        }
+        
+        .maybe-later-btn {
+            background: linear-gradient(to right, #a3b1ff, #7c8ef2);
+            color: white;
+        }
+        
+        .warning-message {
+            background-color: #fff5f8;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #ff6b9d;
+            display: none;
+            font-size: 1.2rem;
+            color: #d32f75;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .warning-message.active {
+            display: block;
+        }
+        
+        /* Valentine Question Page */
+        .valentine-buttons-container {
+            position: relative;
+            height: 180px;
+            margin: 30px auto;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .valentine-button {
+            padding: 18px 35px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: absolute;
+            font-family: 'Poppins', sans-serif;
+            z-index: 10;
+        }
+        
+        .yes-button {
+            background: linear-gradient(to right, #ff6b9d, #ff8fab);
+            color: white;
+            left: 30%;
+            top: 20px;
+        }
+        
+        .no-button {
+            background: linear-gradient(to right, #a3b1ff, #7c8ef2);
+            color: white;
+            left: 50%;
+            top: 80px;
+        }
+        
+        .stop-button {
+            background: linear-gradient(to right, #cccccc, #aaaaaa);
+            color: #666666;
+            cursor: not-allowed;
+        }
+        
+        .yes-button:hover, .yes-button:active {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #ff5289, #ff7a9d);
+        }
+        
+        .no-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .instructions {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #8a1c4a;
+            font-style: italic;
+        }
+        
+        .counter {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #d32f75;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b9d;
+            z-index: 1;
+            animation: float 6s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .final-screen {
+            display: none;
+        }
+        
+        .final-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .final-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d32f75;
+            margin-bottom: 20px;
+        }
+        
+        .final-message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #5a1a2e;
+        }
+        
+        .answers-summary {
+            background-color: #fff5f8;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #ff6b9d;
+            text-align: left;
+        }
+        
+        .answers-summary h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d32f75;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .answer-item {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: white;
+            border-radius: 10px;
+        }
+        
+        .celebration {
+            font-size: 4rem;
+            margin: 20px 0;
+            color: #ff6b9d;
+        }
+        
+        .restart-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(to right, #ff6b9d, #ff8fab);
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .restart-button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #ff5289, #ff7a9d);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .valentine-buttons-container {
+                height: 220px;
+            }
+            
+            .valentine-button {
+                padding: 15px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .yes-button {
+                left: 20%;
+                top: 20px;
+            }
+            
+            .no-button {
+                left: 50%;
+                top: 100px;
+            }
+            
+            .options-container {
+                gap: 10px;
+            }
+            
+            .option-button {
+                padding: 14px 16px;
+                font-size: 1.1rem;
+            }
+            
+            .start-buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .start-button {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .valentine-buttons-container {
+                height: 200px;
+            }
+            
+            .yes-button {
+                left: 10%;
+            }
+            
+            .no-button {
+                left: 40%;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option-button {
+                font-size: 1rem;
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hello Handsome</h1>
+            <p class="subtitle">Answer these questions to unlock a special message</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Ready to start?</div>
+        
+        <!-- Intro Card -->
+        <div id="introCard" class="card">
+            <p class="intro-message">
+                <i class="fas fa-heart" style="color:#ff6b9d; margin-right: 10px;"></i>
+                Hello my love! Before I ask you the most important question, 
+                I'd like to know more about your thoughts on our relationship.
+                Please answer these questions honestly...
+                <i class="fas fa-heart" style="color:#ff6b9d; margin-left: 10px;"></i>
+            </p>
+            
+            <div class="start-buttons-container">
+                <button class="start-button start-now-btn" id="startNowBtn">
+                    <i class="fas fa-play-circle"></i> Start Now
+                </button>
+                <button class="start-button maybe-later-btn" id="maybeLaterBtn">
+                    <i class="fas fa-clock"></i> Maybe Later
+                </button>
+            </div>
+            
+            <div class="warning-message" id="warningMessage">
+                <i class="fas fa-exclamation-circle"></i> You have to start now! Don't keep me waiting! ❤️
+            </div>
+            
+            <p class="instructions">Click "Start Now" to begin our Love Journey</p>
+        </div>
+        
+        <!-- Questions Container -->
+        <div id="questionsContainer" class="card hidden">
+            <div class="slide-container" id="slideContainer">
+                <!-- Question 1 -->
+                <div id="slide1" class="question-slide active">
+                    <h2 class="question-title">Question 1</h2>
+                    <p class="question-text">What's your favorite thing about our relationship?</p>
+                    
+                    <div class="options-container">
+                        <button class="option-button" data-value="a">
+                            <span class="option-letter">A</span>
+                            The way we understand each other without words
+                        </button>
+                        <button class="option-button" data-value="b">
+                            <span class="option-letter">B</span>
+                            Our shared laughter and inside jokes
+                        </button>
+                        <button class="option-button" data-value="c">
+                            <span class="option-letter">C</span>
+                            The comfort and safety I feel with you
+                        </button>
+                        <button class="option-button" data-value="d">
+                            <span class="option-letter">D</span>
+                            How we support each other's dreams
+                        </button>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-button prev" id="prev1" disabled>Previous</button>
+                        <button class="nav-button next" id="next1" disabled>Next Question</button>
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div id="slide2" class="question-slide">
+                    <h2 class="question-title">Question 2</h2>
+                    <p class="question-text">If we could go on a dream date tonight, where would you want to go?</p>
+                    
+                    <div class="options-container">
+                        <button class="option-button" data-value="a">
+                            <span class="option-letter">A</span>
+                            A cozy dinner at a fancy restaurant
+                        </button>
+                        <button class="option-button" data-value="b">
+                            <span class="option-letter">B</span>
+                            A picnic under the stars
+                        </button>
+                        <button class="option-button" data-value="c">
+                            <span class="option-letter">C</span>
+                            A walk on the beach at sunset
+                        </button>
+                        <button class="option-button" data-value="d">
+                            <span class="option-letter">D</span>
+                            Staying in and watching movies
+                        </button>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-button prev" id="prev2">Previous</button>
+                        <button class="nav-button next" id="next2" disabled>Next Question</button>
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div id="slide3" class="question-slide">
+                    <h2 class="question-title">Question 3</h2>
+                    <p class="question-text">What's the sweetest memory we've created together?</p>
+                    
+                    <div class="options-container">
+                        <button class="option-button" data-value="a">
+                            <span class="option-letter">A</span>
+                            Our first date
+                        </button>
+                        <button class="option-button" data-value="b">
+                            <span class="option-letter">B</span>
+                            That surprise you planned for me
+                        </button>
+                        <button class="option-button" data-value="c">
+                            <span class="option-letter">C</span>
+                            Our first "I love you"
+                        </button>
+                        <button class="option-button" data-value="d">
+                            <span class="option-letter">D</span>
+                            Just ordinary moments that felt special
+                        </button>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-button prev" id="prev3">Previous</button>
+                        <button class="nav-button next" id="next3" disabled>Next Question</button>
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div id="slide4" class="question-slide">
+                    <h2 class="question-title">Question 4</h2>
+                    <p class="question-text">What makes you feel most loved?</p>
+                    
+                    <div class="options-container">
+                        <button class="option-button" data-value="a">
+                            <span class="option-letter">A</span>
+                            When you listen to me without judgment
+                        </button>
+                        <button class="option-button" data-value="b">
+                            <span class="option-letter">B</span>
+                            Your thoughtful gestures and surprises
+                        </button>
+                        <button class="option-button" data-value="c">
+                            <span class="option-letter">C</span>
+                            Your physical affection and hugs
+                        </button>
+                        <button class="option-button" data-value="d">
+                            <span class="option-letter">D</span>
+                            The way you believe in me
+                        </button>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-button prev" id="prev4">Previous</button>
+                        <button class="nav-button next" id="next4" disabled>Next Question</button>
+                    </div>
+                </div>
+                
+                <!-- Question 5 - Final Valentine Question -->
+                <div id="slide5" class="question-slide">
+                    <h2 class="question-title">Final Question</h2>
+                    <p class="question-text">Now for the most important question... Are you ready to be a part of My Life</p>
+                    
+                    <div class="valentine-buttons-container">
+                        <!-- Valentine buttons will be added by JavaScript -->
+                    </div>
+                    
+                    <p class="instructions">Try to click the buttons! But one of them might be shy...</p>
+                    <div class="counter">NO button attempts: <span id="finalMissCount">0</span></div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-button prev" id="prev5">Previous</button>
+                        <button class="nav-button" id="submitAnswers" disabled>Submit Answers</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Final Screen -->
+        <div id="finalScreen" class="card final-screen">
+            <div class="celebration">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="final-title">You Said YES!</h2>
+            
+            <div class="answers-summary">
+                <h3>Your Answers</h3>
+                <div id="answersList">
+                    <!-- Answers will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <p class="final-message">
+                <strong>You don't have any other option! You're definitely Mine! ❤️</strong><br><br>
+                Thank you for answering all my questions! Your answers mean the world to me.
+                I promise to cherish you, respect you, and love you more with each passing day.
+            </p>
+            <p class="final-message">
+                You've made me the happiest person today by being my Valentine!
+                Let's create countless beautiful memories together.
+            </p>
+            <p class=""final-message>
+                <strong> I LOVE YOU  ❤️</strong><br><br>
+            </p>
+            
+            <div class="celebration">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+            
+            <button class="restart-button" id="restartButton">Start Over</button>
+        </div>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color:#ff6b9d;"></i> for someone special</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const introCard = document.getElementById('introCard');
+            const questionsContainer = document.getElementById('questionsContainer');
+            const finalScreen = document.getElementById('finalScreen');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const finalMissCountElement = document.getElementById('finalMissCount');
+            const answersList = document.getElementById('answersList');
+            const restartButton = document.getElementById('restartButton');
+            const warningMessage = document.getElementById('warningMessage');
+            const startNowBtn = document.getElementById('startNowBtn');
+            const maybeLaterBtn = document.getElementById('maybeLaterBtn');
+            
+            // State variables
+            let currentSlide = 1;
+            let userAnswers = {};
+            let finalMissCount = 0;
+            let noButton, yesButton;
+            
+            // Questions data
+            const questions = [
+                {
+                    id: 'slide1',
+                    text: "What's your favorite thing about our relationship?",
+                    options: {
+                        a: "The way we understand each other without words",
+                        b: "Our shared laughter and inside jokes",
+                        c: "The comfort and safety I feel with you",
+                        d: "How we support each other's dreams"
+                    }
+                },
+                {
+                    id: 'slide2',
+                    text: "If we could go on a dream date tonight, where would you want to go?",
+                    options: {
+                        a: "A cozy dinner at a fancy restaurant",
+                        b: "A picnic under the stars",
+                        c: "A walk on the beach at sunset",
+                        d: "Staying in and watching movies"
+                    }
+                },
+                {
+                    id: 'slide3',
+                    text: "What's the sweetest memory we've created together?",
+                    options: {
+                        a: "Our first date",
+                        b: "That surprise you planned for me",
+                        c: "Our first 'I love you'",
+                        d: "Just ordinary moments that felt special"
+                    }
+                },
+                {
+                    id: 'slide4',
+                    text: "What makes you feel most loved?",
+                    options: {
+                        a: "When you listen to me without judgment",
+                        b: "Your thoughtful gestures and surprises",
+                        c: "Your physical affection and hugs",
+                        d: "The way you believe in me"
+                    }
+                }
+            ];
+            
+            // Initialize the app
+            init();
+            
+            function init() {
+                // Set up event listeners for start buttons
+                setupStartButtons();
+                
+                // Set up event listeners for navigation
+                setupNavigation();
+                
+                // Set up event listeners for option buttons
+                setupOptionButtons();
+                
+                // Initialize progress
+                updateProgress();
+                
+                // Create decorative elements
+                createDecorations();
+            }
+            
+            function setupStartButtons() {
+                // Start Now button
+                startNowBtn.addEventListener('click', function() {
+                    introCard.classList.add('hidden');
+                    questionsContainer.classList.remove('hidden');
+                    currentSlide = 1;
+                    updateProgress();
+                    showSlide(1);
+                });
+                
+                // Maybe Later button - shows warning but doesn't move
+                maybeLaterBtn.addEventListener('click', function() {
+                    warningMessage.classList.add('active');
+                    
+                    // Hide warning after 3 seconds
+                    setTimeout(() => {
+                        warningMessage.classList.remove('active');
+                    }, 3000);
+                });
+            }
+            
+            function showSlide(slideNumber) {
+                // Remove active class from all slides
+                document.querySelectorAll('.question-slide').forEach(slide => {
+                    slide.classList.remove('active', 'next', 'prev');
+                });
+                
+                // Add active class to current slide
+                const currentSlideElement = document.getElementById(`slide${slideNumber}`);
+                if (currentSlideElement) {
+                    currentSlideElement.classList.add('active');
+                }
+                
+                // If we're showing the final question, create valentine buttons
+                if (slideNumber === 5) {
+                    setTimeout(() => {
+                        createValentineButtons();
+                    }, 100);
+                }
+            }
+            
+            function createValentineButtons() {
+                const buttonsContainer = document.querySelector('#slide5 .valentine-buttons-container');
+                buttonsContainer.innerHTML = '';
+                
+                // Create YES button
+                yesButton = document.createElement('button');
+                yesButton.className = 'valentine-button yes-button';
+                yesButton.textContent = 'YES, I Will!';
+                yesButton.style.left = '30%';
+                yesButton.style.top = '20px';
+                
+                // Create NO button
+                noButton = document.createElement('button');
+                noButton.className = 'valentine-button no-button';
+                noButton.textContent = 'NO, Sorry';
+                noButton.style.left = '50%';
+                noButton.style.top = '80px';
+                
+                // Set up YES button functionality
+                yesButton.addEventListener('click', function() {
+                    // Record answer for final question
+                    userAnswers['slide5'] = 'YES, I Will!';
+                    
+                    // Show final screen
+                    questionsContainer.classList.add('hidden');
+                    finalScreen.classList.add('active');
+                    
+                    // Display user answers
+                    displayAnswers();
+                    
+                    // Create celebration
+                    createCelebration();
+                });
+                
+                // Set up NO button to move
+                setupMovingButton(noButton, finalMissCountElement, 'finalMissCount');
+                
+                buttonsContainer.appendChild(yesButton);
+                buttonsContainer.appendChild(noButton);
+            }
+            
+            function setupMovingButton(button, counterElement, counterVar) {
+                button.addEventListener('mouseenter', function() {
+                    moveButton(button);
+                    finalMissCount++;
+                    counterElement.textContent = finalMissCount;
+                    
+                    // After many misses, change button text to "STOP"
+                    if (finalMissCount === 3) {
+                        button.textContent = "STOP";
+                        button.className = 'valentine-button stop-button';
+                        button.disabled = true;
+                    }
+                });
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    moveButton(button);
+                    finalMissCount++;
+                    counterElement.textContent = finalMissCount;
+                    
+                    // After many misses, change button text to "STOP"
+                    if (finalMissCount === 3) {
+                        button.textContent = "STOP";
+                        button.className = 'valentine-button stop-button';
+                        button.disabled = true;
+                    }
+                });
+                
+                // Touch events for mobile
+                button.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    moveButton(button);
+                    finalMissCount++;
+                    counterElement.textContent = finalMissCount;
+                    
+                    // After many misses, change button text to "STOP"
+                    if (finalMissCount === 3) {
+                        button.textContent = "STOP";
+                        button.className = 'valentine-button stop-button';
+                        button.disabled = true;
+                    }
+                }, { passive: false });
+            }
+            
+            function moveButton(button) {
+                const container = button.parentElement;
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = button.getBoundingClientRect();
+                
+                // Calculate maximum positions within container
+                const maxX = containerRect.width - buttonRect.width;
+                const maxY = containerRect.height - buttonRect.height;
+                
+                // Generate random position
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Apply new position with smooth transition
+                button.style.transition = 'left 0.4s ease, top 0.4s ease';
+                button.style.left = `${randomX}px`;
+                button.style.top = `${randomY}px`;
+                
+                // Remove transition after movement
+                setTimeout(() => {
+                    button.style.transition = '';
+                }, 400);
+            }
+            
+            function setupNavigation() {
+                // Next buttons
+                document.getElementById('next1').addEventListener('click', () => navigateTo(2));
+                document.getElementById('next2').addEventListener('click', () => navigateTo(3));
+                document.getElementById('next3').addEventListener('click', () => navigateTo(4));
+                document.getElementById('next4').addEventListener('click', () => navigateTo(5));
+                
+                // Previous buttons
+                document.getElementById('prev2').addEventListener('click', () => navigateTo(1));
+                document.getElementById('prev3').addEventListener('click', () => navigateTo(2));
+                document.getElementById('prev4').addEventListener('click', () => navigateTo(3));
+                document.getElementById('prev5').addEventListener('click', () => navigateTo(4));
+                
+                // Submit button (initially disabled)
+                const submitButton = document.getElementById('submitAnswers');
+                submitButton.addEventListener('click', function() {
+                    // Show final screen
+                    questionsContainer.classList.add('hidden');
+                    finalScreen.classList.add('active');
+                    
+                    // Display user answers
+                    displayAnswers();
+                });
+            }
+            
+            function setupOptionButtons() {
+                // Add event listeners to all option buttons
+                document.querySelectorAll('.option-button').forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Remove selected class from all buttons in this slide
+                        const slideId = this.closest('.question-slide').id;
+                        document.querySelectorAll(`#${slideId} .option-button`).forEach(btn => {
+                            btn.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked button
+                        this.classList.add('selected');
+                        
+                        // Store the answer
+                        const answerValue = this.getAttribute('data-value');
+                        userAnswers[slideId] = answerValue;
+                        
+                        // Enable the next button
+                        const nextButton = document.querySelector(`#${slideId} .next`);
+                        if (nextButton) {
+                            nextButton.disabled = false;
+                        }
+                    });
+                });
+            }
+            
+            function navigateTo(slideNumber) {
+                // Update current slide
+                currentSlide = slideNumber;
+                
+                // Show the slide
+                showSlide(slideNumber);
+                
+                // Update progress
+                updateProgress();
+            }
+            
+            function updateProgress() {
+                const totalSlides = 5;
+                const progressPercentage = (currentSlide / totalSlides) * 100;
+                
+                progressBar.style.width = `${progressPercentage}%`;
+                if (currentSlide >= 1 && currentSlide <= 5) {
+                    progressText.textContent = `Question ${currentSlide} of ${totalSlides}`;
+                } else {
+                    progressText.textContent = "Ready to start?";
+                }
+            }
+            
+            function displayAnswers() {
+                answersList.innerHTML = '';
+                
+                // Display answers for questions 1-4
+                for (let i = 1; i <= 4; i++) {
+                    const slideId = `slide${i}`;
+                    if (userAnswers[slideId]) {
+                        const question = questions[i-1];
+                        const answerValue = userAnswers[slideId];
+                        const answerText = question.options[answerValue];
+                        
+                        const answerItem = document.createElement('div');
+                        answerItem.className = 'answer-item';
+                        answerItem.innerHTML = `
+                            <strong>${question.text}</strong><br>
+                            <em>Your answer: ${answerText}</em>
+                        `;
+                        
+                        answersList.appendChild(answerItem);
+                    }
+                }
+                
+                // Display final answer
+                if (userAnswers['slide5']) {
+                    const answerItem = document.createElement('div');
+                    answerItem.className = 'answer-item';
+                    answerItem.innerHTML = `
+                        <strong>Will you be my Valentine?</strong><br>
+                        <em>Your answer: ${userAnswers['slide5']}</em>
+                    `;
+                    
+                    answersList.appendChild(answerItem);
+                }
+            }
+            
+            function createDecorations() {
+                // Create balloons
+                const colors = ['#ff6b9d', '#ff8fab', '#a3b1ff', '#7c8ef2', '#ffc8dd'];
+                for (let i = 0; i < 12; i++) {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    
+                    // Random position and size
+                    const size = 40 + Math.random() * 40;
+                    balloon.style.width = `${size}px`;
+                    balloon.style.height = `${size * 1.3}px`;
+                    balloon.style.left = `${Math.random() * 100}vw`;
+                    balloon.style.bottom = `-100px`;
+                    
+                    // Random color
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.backgroundColor = color;
+                    
+                    // Random animation
+                    const duration = 15 + Math.random() * 20;
+                    const delay = Math.random() * 5;
+                    balloon.style.animation = `float ${duration}s linear ${delay}s infinite`;
+                    
+                    document.body.appendChild(balloon);
+                }
+                
+                // Create floating hearts
+                for (let i = 0; i < 20; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    
+                    // Random position and size
+                    const size = 16 + Math.random() * 32;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.bottom = `-50px`;
+                    
+                    // Random animation
+                    const duration = 8 + Math.random() * 12;
+                    const delay = Math.random() * 5;
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    heart.style.color = colors[colorIndex];
+                    heart.style.animation = `float ${duration}s linear ${delay}s infinite`;
+                    
+                    document.body.appendChild(heart);
+                }
+            }
+            
+            function createCelebration() {
+                // Create celebration hearts
+                const colors = ['#ff6b9d', '#ff8fab', '#a3b1ff', '#7c8ef2', '#ffc8dd'];
+                for (let i = 0; i < 30; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    
+                    // Random position
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.bottom = `0px`;
+                    
+                    // Random size and color
+                    const size = 20 + Math.random() * 40;
+                    heart.style.fontSize = `${size}px`;
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    heart.style.color = colors[colorIndex];
+                    
+                    // Faster animation for celebration
+                    const duration = 2 + Math.random() * 4;
+                    heart.style.animation = `float ${duration}s linear 0s infinite`;
+                    
+                    document.body.appendChild(heart);
+                }
+            }
+            
+            // Restart button functionality
+            restartButton.addEventListener('click', function() {
+                // Reset state
+                currentSlide = 1;
+                userAnswers = {};
+                finalMissCount = 0;
+                
+                // Update counters
+                finalMissCountElement.textContent = '0';
+                
+                // Reset UI
+                finalScreen.classList.remove('active');
+                questionsContainer.classList.add('hidden');
+                introCard.classList.remove('hidden');
+                
+                // Reset all slides
+                document.querySelectorAll('.question-slide').forEach(slide => {
+                    slide.classList.remove('active', 'next', 'prev');
+                    
+                    // Clear selected options
+                    slide.querySelectorAll('.option-button').forEach(button => {
+                        button.classList.remove('selected');
+                    });
+                    
+                    // Disable next buttons
+                    slide.querySelectorAll('.next').forEach(button => {
+                        button.disabled = true;
+                    });
+                });
+                
+                // Activate first slide
+                document.getElementById('slide1').classList.add('active');
+                
+                // Disable submit button
+                document.getElementById('submitAnswers').disabled = true;
+                
+                // Update progress
+                updateProgress();
+                
+                // Remove celebration hearts
+                document.querySelectorAll('.heart').forEach(heart => {
+                    if (heart.parentElement === document.body) {
+                        heart.remove();
+                    }
+                });
+                
+                // Recreate decorations
+                createDecorations();
+            });
+        });
+    </script>
+</body>
+</html>
